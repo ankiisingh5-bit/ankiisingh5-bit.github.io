@@ -9,7 +9,7 @@ const Q=[["दिसंबर 2026 में RBI repo rate कितनी ह�
 let started=false;function startTest(){started=true;pname.textContent=name.value||'ANKIT';start.style.display='none';test.style.display='block';render()}setInterval(()=>{if(!started||done)return;qt[i]+=0.1;left-=0.1;if(left<=0){left=0;submitTest()}let m=Math.floor(left/60),s=Math.floor(left%60);timer.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');let e=document.getElementById('qt');if(e)e.textContent=qt[i].toFixed(1)+'s'},100);
 function setMode(m){mode=m;bexam.style.background=m=='exam'?'#16a34a':'#0b2a5b';bpractice.style.background=m=='practice'?'#16a34a':'#0b2a5b'}
 function render(){seen[i]=true;
-let q=Q[i],h=`<div>Question ${i+1} <span style="float:right">Time: <b id="qt">${qt[i].toFixed(1)}s</b></span></div><h2>${q[0]}</h2><p>${q[1]}</p>`;
+let q=Q[i],h=`<div>Question ${i+1} <span style="float:right">Time: <b id="qt">${qt[i].toFixed(1)}s</b></span></div><h2>${q[1]}</h2><p>${q[0]}</p>`;
 q[2].forEach((o,j)=>{let c='opt'+(ans[i]==j?' sel':'');if((mode=='practice'&&ans[i]>-1)||done){if(j==q[3])c+=' right';else if(j==ans[i])c+=' wrong'}h+=`<button class="${c}" onclick="pick(${j})">${'ABCD'[j]}. ${o}${(done||mode=='practice')&&j==q[3]?' <small style="float:right;color:green">Correct Answer</small>':done&&j==ans[i]?' <small style="float:right;color:red">Your Answer</small>':''}</button>`});
 if(done||(mode=='practice'&&ans[i]>-1))h+=`<h3>Explanation</h3><p>${q[4]}</p><p><b>Hence, option ${'ABCD'[q[3]]} is correct.</b></p>`;
 h+=`<div><button onclick="go(i-1)">← Previous</button><button onclick="marked[i]=!marked[i];render()">Mark for Review</button><button onclick="ans[i]=-1;render()">Clear</button><button onclick="go(i+1)">Save & Next →</button></div>`;
