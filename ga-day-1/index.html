@@ -13,10 +13,10 @@ function render(){seen[i]=true;document.getElementById('mode').textContent=mode=
 let q=Q[i],h=`<div>सवाल ${i+1}/${Q.length} • इस सवाल पर समय: <b id="qt">${qt[i].toFixed(1)}s</b></div><h2>${q[0]}</h2><p>${q[1]}</p>`;
 q[2].forEach((o,j)=>{let c='opt'+(ans[i]==j?' sel':'');if((mode=='practice'&&ans[i]>-1)||done){if(j==q[3])c+=' right';else if(j==ans[i])c+=' wrong'}h+=`<button class="${c}" onclick="pick(${j})">${'ABCD'[j]}. ${o}${(done||mode=='practice')&&j==q[3]?' <small style="float:right;color:green">Correct Answer</small>':done&&j==ans[i]?' <small style="float:right;color:red">Your Answer</small>':''}</button>`});
 if(done||(mode=='practice'&&ans[i]>-1))h+=`<h3>Explanation</h3><p>${q[4]}</p><p><b>Hence, option ${'ABCD'[q[3]]} is correct.</b></p>`;
-h+=`<div><button onclick="go(i-1)">← पिछला</button><button onclick="marked[i]=!marked[i];render()">Mark for Review</button><button onclick="ans[i]=-1;render()">Clear</button><button onclick="go(i+1)">Save & Next →</button></div>`;
+h+=`<div><button onclick="go(i-1)">← Previous</button><button onclick="marked[i]=!marked[i];render()">Mark for Review</button><button onclick="ans[i]=-1;render()">Clear</button><button onclick="go(i+1)">Save & Next →</button></div>`;
 main.innerHTML=h;
 let att=ans.filter(x=>x>-1).length,cor=ans.filter((x,j)=>x==Q[j][3]).length;
-counts.innerHTML=`Attempted: <b>${att}</b> • बाकी: <b>${Q.length-att}</b> • Marked: <b>${marked.filter(Boolean).length}</b>`+(mode=='practice'||done?`<br>Correct: <b style="color:green">${cor}</b> • Incorrect: <b style="color:red">${att-cor}</b>`:'');
+counts.innerHTML=`Attempted: <b>${att}</b> • Remaining: <b>${Q.length-att}</b> • Marked: <b>${marked.filter(Boolean).length}</b>`+(mode=='practice'||done?`<br>Correct: <b style="color:green">${cor}</b> • Incorrect: <b style="color:red">${att-cor}</b>`:'');
 pal.innerHTML=Q.map((_,j)=>`<button style="${done?(ans[j]==Q[j][3]?'background:#16a34a;color:#fff':ans[j]>-1?'background:#dc2626;color:#fff':'background:#6b7280;color:#fff'):''}" class="${marked[j]?'mark':ans[j]>-1?'ans':seen[j]?'seen':''}" onclick="go(${j})">${j+1}<br><small>${qt[j].toFixed(0)}s</small></button>`).join('');}
 function pick(j){ans[i]=j;render()}function go(j){if(j>=0&&j<Q.length){i=j;render()}}
 function submitTest(){if(done)return;done=true;let att=ans.filter(x=>x>-1).length,cor=ans.filter((x,j)=>x==Q[j][3]).length,wrong=att-cor,score=cor*1-wrong*0.25,acc=att?Math.round(cor/att*100):0;
